@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  drl_robot:
+    build: .
+    container_name: drl_robot_env
+    volumes:
+      - ./ros2_ws/src:/ros2_ws/src
+      - ./models:/models
+      - ./logs:/logs
+      - ./videos:/videos
+      # X11 display forwarding for Gazebo UI
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+    network_mode: host
+    # Uncomment bellow lines if using nvidia-docker & GPU
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    stdin_open: true # keep stdin open
+    tty: true # allocate pseudo-tty
+    command: bash
